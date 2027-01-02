@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>덤벼라! 주문폭주!</title>
+<meta name="description" content="밀려드는 주문을 혼자 버티는 게임 여덟 개. 광고도 가입도 없어요.">
+<meta name="theme-color" content="#1f5bb0">
+<link rel="canonical" href="https://jangonecommunication.github.io/deombyeora/">
+<link rel="icon" href="img/toast.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jangonecommunication.github.io/deombyeora/">
+<meta property="og:title" content="덤벼라! 주문폭주!">
+<meta property="og:description" content="밀려드는 주문을 혼자 버티는 게임 여덟 개. 광고도 가입도 없어요.">
+<meta property="og:image" content="https://jangonecommunication.github.io/deombyeora/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Jua;src:url(fonts/jua-korean-400-normal.woff2) format("woff2");font-display:swap}
+:root{--navy:#14233b;--paper:#fffdf6;--red:#e8432e;--yellow:#ffc93c;--blue:#1f5bb0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--paper);background:var(--navy);word-break:keep-all;line-height:1.5}
+a{color:inherit}
+a:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+.wall,.game{background-color:var(--wall);background-image:linear-gradient(rgba(0,0,0,.16) 3px,transparent 3px),linear-gradient(90deg,rgba(0,0,0,.16) 3px,transparent 3px);background-size:44px 44px}
+.hero{--wall:var(--blue);text-align:center;padding:44px 0 56px;overflow:hidden;border-bottom:14px solid var(--navy)}
+h1{font-weight:400;line-height:1}
+.dare{display:inline-block;background:var(--red);font-size:clamp(28px,8vw,46px);padding:.18em .45em .22em;border-radius:.2em;transform:rotate(-5deg);margin-bottom:.15em}
+.rush{display:block;font-size:clamp(66px,20.5vw,148px);letter-spacing:-.03em;text-shadow:0 .06em 0 var(--navy)}
+.lead{font-size:clamp(19px,5vw,24px);margin:22px 20px 34px}
+.rail{list-style:none;padding:0 12px;max-width:940px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 8px;position:relative}
+.rail li{position:relative}
+.rail li::before{content:"";position:absolute;left:-12px;right:-12px;top:-7px;height:16px;background:#c9d3df;border-bottom:4px solid #8c9bad;z-index:1}
+.ticket{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:138px;height:100%;padding:24px 4px 20px;background:var(--paper);color:var(--navy);text-decoration:none;font-size:17px;line-height:1.15;
+-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/10px 5px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/10px 5px repeat-x;transform-origin:50% 0;animation:drop .5s calc(var(--i)*90ms) cubic-bezier(.3,1.5,.5,1) backwards}
+.ticket span{display:grid;place-items:center;flex:1}
+.ticket:hover{background:#fff1c4}
+.ticket:focus-visible{outline-offset:-6px;outline-color:var(--red)}
+@keyframes drop{from{transform:translateY(-110%)}}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 41%;gap:18px;padding:40px 20px;align-items:center;scroll-margin-top:0}
+h2{font-weight:400;font-size:clamp(33px,9vw,52px);line-height:1.1}
+.hook{color:var(--yellow);font-size:20px;line-height:1.3;margin-top:10px}
+.how{font-size:17px;margin-top:10px}
+.screen{width:100%;height:auto;display:block;border:5px solid var(--navy);border-radius:20px}
+.stores{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:20px;align-items:center}
+.store{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:4px 12px;border-radius:12px;text-decoration:none;font-size:19px;color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.32)}
+.store:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.32)}
+.ios{background:var(--yellow)}.play{background:var(--paper)}
+.soon{font-size:16px}
+footer{padding:44px 20px 56px;text-align:center;font-size:17px}
+footer p+p{margin-top:10px}
+footer a{text-underline-offset:4px;display:inline-block;padding:6px 4px}
+@media(min-width:820px){
+.rail{grid-template-columns:repeat(8,1fr);gap:0 8px}
+.hero{padding:64px 0 76px}
+main{display:grid;grid-template-columns:1fr 1fr}
+.game{grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:36px;padding:60px max(32px,4vw)}
+.store{padding:4px 20px}.hook{font-size:24px}.how{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticket{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero wall">
+<h1><span class="dare">덤벼라!</span><span class="rush">주문폭주!</span></h1>
+<p class="lead">밀려드는 주문을 혼자 버티는 게임 여덟 개.<br>광고도 가입도 없어요.</p>
+<ul class="rail">
+<li><a class="ticket" href="#toast" style="--i:0"><img src="img/toast.svg" alt="" width="56" height="56"><span>토스트</span></a></li>
+<li><a class="ticket" href="#burger" style="--i:1"><img src="img/burger.svg" alt="" width="56" height="56"><span>버거</span></a></li>
+<li><a class="ticket" href="#gimbap" style="--i:2"><img src="img/gimbap.svg" alt="" width="56" height="56"><span>김밥</span></a></li>
+<li><a class="ticket" href="#sandwich" style="--i:3"><img src="img/sandwich.svg" alt="" width="56" height="56"><span>샌드위치</span></a></li>
+<li><a class="ticket" href="#takoyaki" style="--i:4"><img src="img/takoyaki.svg" alt="" width="56" height="56"><span>타코야키</span></a></li>
+<li><a class="ticket" href="#dondurma" style="--i:5"><img src="img/dondurma.svg" alt="" width="56" height="56"><span>터키<br>아이스크림</span></a></li>
+<li><a class="ticket" href="#bungeoppang" style="--i:6"><img src="img/bungeoppang.svg" alt="" width="56" height="56"><span>붕어빵</span></a></li>
+<li><a class="ticket" href="#ramen" style="--i:7"><img src="img/ramen.svg" alt="" width="56" height="56"><span>라멘</span></a></li>
+</ul>
+</header>
+<main>
+<section class="game" id="toast" style="--wall:#1f5bb0" aria-labelledby="toast-h">
+<div class="say">
+<h2 id="toast-h">토스트</h2>
+<p class="hook">노릇해지면 바로 뒤집기</p>
+<p class="how">빵과 햄, 계란을 굽고 주문서대로 쌓아 위로 밀면 포장 끝. 한 판 60초예요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852626956">아이폰</a><a class="store play" href="https://play.google.com/store/apps/details?id=com.jangonecommunication.alba">안드로이드</a></div>
+</div>
+<img class="screen" src="img/toast.webp" width="520" height="980" alt="토스트 게임 화면">
+</section>
+<section class="game" id="burger" style="--wall:#1b6a56" aria-labelledby="burger-h">
+<div class="say">
+<h2 id="burger-h">버거</h2>
+<p class="hook">꾹 눌렀다가 딱 맞게 떼기</p>
+<p class="how">패티를 꾹 눌러 굽고, 그림대로 쌓고, 종을 땡! 한 판 90초예요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852959098">아이폰</a><a class="store play" href="https://play.google.com/store/apps/details?id=com.jangonecommunication.burger">안드로이드</a></div>
+</div>
+<img class="screen" src="img/burger.webp" width="520" height="980" alt="버거 게임 화면">
+</section>
+<section class="game" id="gimbap" style="--wall:#a33a25" aria-labelledby="gimbap-h">
+<div class="say">
+<h2 id="gimbap-h">김밥</h2>
+<p class="hook">박자에 맞춰 돌돌 말고 탁탁 썰기</p>
+<p class="how">북소리에 맞춰 마는 리듬 게임이에요. 소리를 켜면 훨씬 쉬워요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852959272">아이폰</a><a class="store play" href="https://play.google.com/store/apps/details?id=com.jangonecommunication.gimbap">안드로이드</a></div>
+</div>
+<img class="screen" src="img/gimbap.webp" width="520" height="980" alt="김밥 게임 화면" loading="lazy">
+</section>
+<section class="game" id="sandwich" style="--wall:#1b6c96" aria-labelledby="sandwich-h">
+<div class="say">
+<h2 id="sandwich-h">샌드위치</h2>
+<p class="hook">금방 사라지는 주문 외우기</p>
+<p class="how">주문서가 없어요. 손님 말을 듣고 외운 대로 만들어 주세요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852959688">아이폰</a><a class="store play" href="https://play.google.com/store/apps/details?id=com.jangonecommunication.sandwich">안드로이드</a></div>
+</div>
+<img class="screen" src="img/sandwich.webp" width="520" height="980" alt="샌드위치 게임 화면" loading="lazy">
+</section>
+<section class="game" id="takoyaki" style="--wall:#6d3fa8" aria-labelledby="takoyaki-h">
+<div class="say">
+<h2 id="takoyaki-h">타코야키</h2>
+<p class="hook">꼬챙이로 데굴데굴 굴리기</p>
+<p class="how">쓱 밀면 공처럼 굴러가요. 이리저리 굴려 고르게 구워 주세요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852959711">아이폰</a><a class="store play" href="https://play.google.com/store/apps/details?id=com.jangonecommunication.takoyaki">안드로이드</a></div>
+</div>
+<img class="screen" src="img/takoyaki.webp" width="520" height="980" alt="타코야키 게임 화면" loading="lazy">
+</section>
+<section class="game" id="dondurma" style="--wall:#08796d" aria-labelledby="dondurma-h">
+<div class="say">
+<h2 id="dondurma-h">터키 아이스크림</h2>
+<p class="hook">손님에게 안 뺏기기</p>
+<p class="how">콘을 겹치고, 돌리고, 홱 빼고. 손님이 포기하면 이겨요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852959823">아이폰</a><a class="store play" href="https://play.google.com/store/apps/details?id=com.jangonecommunication.dondurma">안드로이드</a></div>
+</div>
+<img class="screen" src="img/dondurma.webp" width="520" height="980" alt="터키 아이스크림 게임 화면" loading="lazy">
+</section>
+<section class="game" id="bungeoppang" style="--wall:#9a5a12" aria-labelledby="bungeoppang-h">
+<div class="say">
+<h2 id="bungeoppang-h">붕어빵</h2>
+<p class="hook">틀을 빙글 돌려 불 맞추기</p>
+<p class="how">틀을 돌려 불 위로 보내고, 김이 솟으면 꺼내요. 계란빵은 더 오래 걸려요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852960029">아이폰</a><p class="soon">안드로이드는 아직이에요.</p></div>
+</div>
+<img class="screen" src="img/bungeoppang.webp" width="520" height="980" alt="붕어빵 게임 화면" loading="lazy">
+</section>
+<section class="game" id="ramen" style="--wall:#a8326a" aria-labelledby="ramen-h">
+<div class="say">
+<h2 id="ramen-h">라멘</h2>
+<p class="hook">면을 건져 탁탁 털기</p>
+<p class="how">꼬들, 보통, 푹. 시킨 만큼 삶고 물기를 털어 그릇에 담아요.</p>
+<div class="stores"><a class="store ios" href="https://apps.apple.com/kr/app/id6852960074">아이폰</a><p class="soon">안드로이드는 아직이에요.</p></div>
+</div>
+<img class="screen" src="img/ramen.webp" width="520" height="980" alt="라멘 게임 화면" loading="lazy">
+</section>
+</main>
+<footer>
+<p>게임마다 첫 단계는 무료예요. 다음 단계는 한 번 결제하면 열려요.</p>
+<p>장원커뮤니케이션</p>
+<p><a href="/alba/privacy/">개인정보처리방침</a></p>
+</footer>
+</body>
+</html>
